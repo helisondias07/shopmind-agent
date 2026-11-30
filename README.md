@@ -16,6 +16,26 @@ Support agent for the fictional shop **Lume & Co.** A LangGraph workflow reads t
 
 **Author:** Helison Dias · **License:** MIT
 
+## Comece por aqui
+
+| Cenário | Pergunta | Resultado esperado |
+| --- | --- | --- |
+| Resposta ancorada | “Quanto custa a luminária Lume?” | Preço R$ 289,00 e 14 unidades, com a fonte `catalog:LUME-LAMP` |
+| Fora do catálogo | “Vocês vendem bicicleta?” | Handoff com protocolo por baixa confiança, sem inventar produto |
+| Fronteira humana | “Quero falar com uma pessoa” | Handoff com protocolo, sem tentar responder |
+
+- **Caso técnico de uma página:** [docs/caso-tecnico.md](docs/caso-tecnico.md)
+- **Avaliações reproduzíveis (17 casos):** [docs/avaliacoes.md](docs/avaliacoes.md)
+- **Sem chave de modelo:** o provedor `fake` mantém tudo determinístico, que é o modo da demo e das avaliações.
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+PYTHONPATH=api python -m pytest -q                  # 11 testes
+PYTHONPATH=api python -m shopmind eval              # 17 casos, 17 passam
+PYTHONPATH=api python -m shopmind demo --markdown   # transcrição real, saída UTF-8
+```
+
 ---
 
 ## Português

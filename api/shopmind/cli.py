@@ -11,7 +11,20 @@ from shopmind.container import build_container
 from shopmind.schemas import ChatRequest
 
 
+def _utf8_stdio() -> None:
+    """Console no Windows abre em cp1252 e quebra acentos/setas na demo."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8")
+        except (ValueError, OSError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_stdio()
     parser = argparse.ArgumentParser(prog="shopmind", description="Talk to the Lume & Co. agent.")
     sub = parser.add_subparsers(dest="command", required=True)
 
